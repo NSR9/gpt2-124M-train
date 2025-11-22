@@ -1,0 +1,10 @@
+# Git LFS configuration for HuggingFace Spaces
+# NOTE: Model files are NOT tracked on GitHub (hosted on HuggingFace only)
+# Use this .gitattributes file when deploying to HuggingFace Spaces
+
+# # Old code: Track all .pt files with LFS (caused issues on GitHub)
+# *.pt filter=lfs diff=lfs merge=lfs -text
+# *.pth filter=lfs diff=lfs merge=lfs -text
+
+# New code: LFS disabled for GitHub (checkpoints excluded in .gitignore)
+# LFS will be used only when deploying to HuggingFace Spaces

@@ -1,0 +1,226 @@
+╔══════════════════════════════════════════════════════════════════╗
+║  GPT-2 SHAKESPEARE - DEPLOYMENT CHECKLIST                        ║
+║  Project: gpt2-124M-train                                        ║
+║  Student: NSR9 | Course: ERAv4 Session 12                        ║
+╚══════════════════════════════════════════════════════════════════╝
+
+PART 1: PUSH TO GITHUB
+═══════════════════════════════════════════════════════════════════
+
+□ Step 1: Configure Git (first time only)
+  Command:
+    cd /Users/sriranga/Desktop/ERAv4/session12
+    git config user.name "NSR9"
+    git config user.email "your-email@example.com"
+
+□ Step 2: Initialize Git repository
+  Command:
+    git init
+    git remote add origin https://github.com/NSR9/gpt2-124M-train.git
+
+□ Step 3: Add all files
+  Command:
+    git add .
+
+□ Step 4: Check what will be committed
+  Command:
+    git status
+
+□ Step 5: Commit with message
+  Command:
+    git commit -m "Initial commit: GPT-2 Shakespeare model with training logs"
+
+□ Step 6: Push to GitHub
+  Command:
+    git branch -M main
+    git push -u origin main
+
+□ Step 7: Verify on GitHub
+  Visit: https://github.com/NSR9/gpt2-124M-train
+  Check:
+    □ README displays properly
+    □ Training logs visible (logs/)
+    □ Code files present
+    □ Training plot shows
+
+═══════════════════════════════════════════════════════════════════
+
+PART 2: DEPLOY TO HUGGINGFACE SPACES
+═══════════════════════════════════════════════════════════════════
+
+□ Step 1: Install Git LFS
+  macOS Command:
+    brew install git-lfs
+    git lfs install
+
+  Linux Command:
+    sudo apt-get install git-lfs
+    git lfs install
+
+□ Step 2: Create HuggingFace Space
+  Visit: https://huggingface.co/spaces
+  Click: "Create new Space"
+  Settings:
+    - Name: shakespeare-gpt2
+    - SDK: Gradio
+    - Hardware: CPU (Basic)
+    - Visibility: Public
+
+□ Step 3: Clone your HuggingFace Space
+  Command:
+    cd ~/Desktop
+    git clone https://huggingface.co/spaces/NSR9/shakespeare-gpt2
+    cd shakespeare-gpt2
+
+□ Step 4: Copy project files
+  Command:
+    cp /Users/sriranga/Desktop/ERAv4/session12/app.py .
+    cp /Users/sriranga/Desktop/ERAv4/session12/requirements.txt .
+    cp /Users/sriranga/Desktop/ERAv4/session12/HF_README.md ./README.md
+    cp /Users/sriranga/Desktop/ERAv4/session12/.gitattributes .
+    mkdir -p checkpoints
+    cp /Users/sriranga/Desktop/ERAv4/session12/checkpoints/model_final.pt checkpoints/
+
+□ Step 5: Track large files with Git LFS
+  Command:
+    git lfs track "checkpoints/*.pt"
+    cat .gitattributes
+
+□ Step 6: Add and commit
+  Command:
+    git add .
+    git commit -m "Deploy Shakespeare GPT-2 model"
+
+□ Step 7: Push to HuggingFace
+  Command:
+    git push
+  
+  Credentials:
+    Username: NSR9
+    Password: <your HuggingFace access token>
+
+□ Step 8: Wait for build (2-5 minutes)
+  Watch: https://huggingface.co/spaces/NSR9/shakespeare-gpt2/logs
+
+□ Step 9: Test the app
+  Visit: https://huggingface.co/spaces/NSR9/shakespeare-gpt2
+  Test:
+    □ App loads without errors
+    □ Try prompt: "ROMEO:"
+    □ Text generates successfully
+    □ Sliders work properly
+
+═══════════════════════════════════════════════════════════════════
+
+PART 3: ADD SCREENSHOTS TO GITHUB
+═══════════════════════════════════════════════════════════════════
+
+□ Step 1: Take screenshot of HuggingFace interface
+  Visit: https://huggingface.co/spaces/NSR9/shakespeare-gpt2
+  
+  Capture:
+    - Full interface (title, inputs, outputs)
+    - Make sure UI is visible
+  
+  Save as: hf_spaces_demo.png
+
+□ Step 2: Take screenshot of text generation
+  In your HF app:
+    - Enter prompt: "ROMEO:"
+    - Click Generate
+    - Capture the output
+  
+  Save as: hf_generation_example.png
+
+□ Step 3: Add screenshots to GitHub
+  Command:
+    cd /Users/sriranga/Desktop/ERAv4/session12
+    mkdir -p screenshots
+    mv ~/Downloads/hf_spaces_demo.png screenshots/
+    mv ~/Downloads/hf_generation_example.png screenshots/
+    git add screenshots/
+    git commit -m "Add HuggingFace Spaces screenshots"
+    git push
+
+□ Step 4: Verify screenshots on GitHub
+  Visit: https://github.com/NSR9/gpt2-124M-train
+  Check:
+    □ Screenshots folder exists
+    □ Images display in README
+    □ Screenshots are clear and readable
+
+═══════════════════════════════════════════════════════════════════
+
+FINAL VERIFICATION
+═══════════════════════════════════════════════════════════════════
+
+GitHub Repository (https://github.com/NSR9/gpt2-124M-train):
+  □ Repository is public
+  □ README displays with badges
+  □ Training logs accessible
+  □ Sample outputs visible
+  □ Training plot shows
+  □ Screenshots present
+  □ All code files present
+
+HuggingFace Spaces (https://huggingface.co/spaces/NSR9/shakespeare-gpt2):
+  □ Space is public and running
+  □ App loads without errors
+  □ Text generation works
+  □ All controls functional
+  □ Examples work
+  □ README displays
+
+Assignment Requirements:
+  □ Decoder-only transformer (124M params) ✓
+  □ Training loss < 0.10 (achieved: 0.048) ✓
+  □ Training logs available ✓
+  □ Sample outputs provided ✓
+  □ GitHub repository with logs ✓
+  □ HuggingFace Spaces deployed ✓
+  □ Screenshots on GitHub ✓
+
+═══════════════════════════════════════════════════════════════════
+
+SUBMISSION LINKS
+═══════════════════════════════════════════════════════════════════
+
+Share these URLs:
+
+GitHub Repository:
+https://github.com/NSR9/gpt2-124M-train
+
+HuggingFace Spaces:
+https://huggingface.co/spaces/NSR9/shakespeare-gpt2
+
+Training Logs:
+https://github.com/NSR9/gpt2-124M-train/blob/main/logs/training_log.json
+
+Sample Outputs:
+https://github.com/NSR9/gpt2-124M-train/blob/main/logs/final_samples.txt
+
+═══════════════════════════════════════════════════════════════════
+
+NEED HELP?
+═══════════════════════════════════════════════════════════════════
+
+Detailed Guides:
+  - DEPLOYMENT_GUIDE.md ........ Step-by-step instructions
+  - QUICK_COMMANDS.md ........... Copy-paste commands
+  - SCREENSHOT_GUIDE.md ......... How to take screenshots
+  - SUBMISSION_SUMMARY.md ....... Complete project summary
+
+Troubleshooting:
+  - Model too large? Use Git LFS
+  - HF build fails? Check requirements.txt
+  - Images not showing? Check file paths
+
+═══════════════════════════════════════════════════════════════════
+
+✓ ALL DONE! 🎉
+
+Your Shakespeare GPT-2 model is deployed!
+Share your links and celebrate! 🎭
+
+═══════════════════════════════════════════════════════════════════
+
